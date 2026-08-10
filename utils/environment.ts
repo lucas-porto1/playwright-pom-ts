@@ -1,8 +1,3 @@
-type TestUser = {
-  username: string;
-  password: string;
-};
-
 function requireEnvironmentVariable(name: string): string {
   const value = process.env[name];
 
@@ -15,14 +10,14 @@ function requireEnvironmentVariable(name: string): string {
   return value;
 }
 
-export function getMainUser(): TestUser {
+export function getMainUser() {
   return {
     username: requireEnvironmentVariable('MAIN_USER'),
     password: requireEnvironmentVariable('MAIN_PASSWORD'),
   };
 }
 
-export function getLockedUser(): TestUser {
+export function getLockedUser() {
   return {
     username: requireEnvironmentVariable('LOCKED_USER'),
     password: requireEnvironmentVariable('LOCKED_PASSWORD'),

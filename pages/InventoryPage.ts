@@ -11,25 +11,25 @@ export class InventoryPage {
     this.cartBadge = page.getByTestId('shopping-cart-badge');
   }
 
-  async open(): Promise<void> {
+  async open() {
     await this.page.goto('/inventory.html');
   }
 
-  productCard(productName: string): Locator {
+  productCard(productName: string) {
     return this.page.getByTestId('inventory-item').filter({
       has: this.page.getByTestId('inventory-item-name').filter({ hasText: productName }),
     });
   }
 
-  async addProduct(productName: string): Promise<void> {
+  async addProduct(productName: string) {
     await this.productCard(productName).getByRole('button', { name: 'Add to cart' }).click();
   }
 
-  async removeProduct(productName: string): Promise<void> {
+  async removeProduct(productName: string) {
     await this.productCard(productName).getByRole('button', { name: 'Remove' }).click();
   }
 
-  async openCart(): Promise<void> {
+  async openCart() {
     await this.cartLink.click();
   }
 }

@@ -27,27 +27,23 @@ export class CheckoutPage {
     this.successMessage = page.getByTestId('complete-header');
   }
 
-  summaryItem(productName: string): Locator {
+  summaryItem(productName: string) {
     return this.page.getByTestId('inventory-item').filter({
       has: this.page.getByTestId('inventory-item-name').filter({ hasText: productName }),
     });
   }
 
-  async fillCustomerInformation({
-    firstName,
-    lastName,
-    postalCode,
-  }: CustomerInformation): Promise<void> {
+  async fillCustomerInformation({ firstName, lastName, postalCode }: CustomerInformation) {
     await this.firstNameInput.fill(firstName);
     await this.lastNameInput.fill(lastName);
     await this.postalCodeInput.fill(postalCode);
   }
 
-  async continue(): Promise<void> {
+  async continue() {
     await this.continueButton.click();
   }
 
-  async finishOrder(): Promise<void> {
+  async finishOrder() {
     await this.finishButton.click();
   }
 }

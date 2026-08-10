@@ -9,13 +9,13 @@ export class CartPage {
     this.checkoutButton = page.getByTestId('checkout');
   }
 
-  item(productName: string): Locator {
+  item(productName: string) {
     return this.page.getByTestId('inventory-item').filter({
       has: this.page.getByTestId('inventory-item-name').filter({ hasText: productName }),
     });
   }
 
-  async startCheckout(): Promise<void> {
+  async startCheckout() {
     await this.checkoutButton.click();
   }
 }

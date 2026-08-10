@@ -60,7 +60,9 @@ npm run test:ui           # Playwright interactive UI mode
 npm run test:debug        # Playwright Inspector
 npm run lint              # static analysis
 npm run typecheck         # validate TypeScript types
-npm run check             # lint, type checking, and Chromium tests
+npm run format            # format project files
+npm run format:check      # verify formatting without changing files
+npm run check             # lint, formatting, type checking, and Chromium tests
 npm run report            # open the latest HTML report
 ```
 
@@ -83,7 +85,9 @@ This shared account strategy is appropriate while tests do not modify persistent
 
 ```text
 .
-|-- .github/workflows/     # continuous integration pipeline
+|-- .github/
+|   |-- workflows/         # continuous integration pipeline
+|   `-- dependabot.yml     # semiannual dependency update configuration
 |-- fixtures/              # typed page and context injection
 |-- pages/                 # typed Page Objects separated by responsibility
 |-- test-data/             # readable, centralized test data
@@ -109,3 +113,5 @@ SauceDemo's `data-test` attribute is configured as the Playwright `testIdAttribu
 TypeScript runs in strict mode and is validated with `tsc --noEmit`, so type errors fail locally and in CI without generating compiled files. Playwright transpiles TypeScript test files when executing the suite.
 
 In CI, linting, type checking, and tests run on every push and pull request. If the application under test uses private credentials, replace the public workflow values with repository secrets.
+
+Dependabot checks npm packages and GitHub Actions twice a year and opens grouped pull requests for minor and patch updates. Major updates remain separate so their breaking changes can be reviewed carefully.
