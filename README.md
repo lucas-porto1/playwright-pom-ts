@@ -114,4 +114,4 @@ TypeScript runs in strict mode and is validated with `tsc --noEmit`, so type err
 
 In CI, linting, type checking, and tests run on every push and pull request. If the application under test uses private credentials, replace the public workflow values with repository secrets.
 
-Dependabot checks npm packages and GitHub Actions twice a year and opens grouped pull requests for minor and patch updates. Major updates remain separate so their breaking changes can be reviewed carefully.
+Dependabot checks npm packages and GitHub Actions twice a year and opens grouped pull requests for minor and patch updates. Major updates remain separate so their breaking changes can be reviewed carefully. TypeScript major updates are held until the linting toolchain supports them, and `@types/node` remains on the same major version as the Node.js runtime.
