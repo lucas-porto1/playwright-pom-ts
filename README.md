@@ -1,4 +1,8 @@
-# Playwright POM TypeScript Reference
+# Playwright POM — TypeScript Reference
+
+[![CI](https://github.com/lucas-porto1/playwright-pom-ts/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/lucas-porto1/playwright-pom-ts/actions/workflows/playwright.yml)
+
+_Part of [Lucas Porto's QA Automation Reference Collection](https://github.com/lucas-porto1): QA-first templates built for readability, reproducibility, and sustainable maintenance._
 
 A TypeScript reference architecture for end-to-end test automation with Playwright, the Page Object Model, reusable fixtures, strict type checking, and CI execution.
 
