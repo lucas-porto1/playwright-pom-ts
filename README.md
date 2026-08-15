@@ -116,6 +116,18 @@ SauceDemo's `data-test` attribute is configured as the Playwright `testIdAttribu
 
 TypeScript runs in strict mode and is validated with `tsc --noEmit`, so type errors fail locally and in CI without generating compiled files. Playwright transpiles TypeScript test files when executing the suite.
 
-In CI, linting, type checking, and tests run on every push and pull request. If the application under test uses private credentials, replace the public workflow values with repository secrets.
+## Reports
+
+Each execution generates a Playwright HTML report under `playwright-report/`. Open it locally with `npm run report`. The latest report from `main` is available at [lucas-porto1.github.io/playwright-pom-ts](https://lucas-porto1.github.io/playwright-pom-ts/), so it can be viewed without downloading an artifact.
+
+## CI behavior
+
+CI runs linting, type checking, and tests on every push and pull request. Runs on `main` publish the HTML report to GitHub Pages and add its direct URL to the job summary. Pull requests do not replace the published report; traces, screenshots, videos, and the HTML report are retained as a downloadable artifact only when a run fails.
+
+Before the first deployment, select **GitHub Actions** as the Pages source under the repository's **Settings > Pages**.
+
+Reports and failure evidence can contain test data and screenshots. Disable public Pages publishing or use access-controlled reporting infrastructure before reusing this setup with sensitive client systems. If the application under test uses private credentials, replace the public workflow values with repository secrets.
+
+## Dependency maintenance
 
 Dependabot checks npm packages and GitHub Actions twice a year and opens grouped pull requests for minor and patch updates. Major updates remain separate so their breaking changes can be reviewed carefully. TypeScript major updates are held until the linting toolchain supports them, and `@types/node` remains on the same major version as the Node.js runtime.
